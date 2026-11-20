@@ -1,0 +1,18 @@
+# input data and outputs are not version-controlled
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+outputs/
+figures/*/
+!figures/.gitkeep
+metadata/
+manuscript/
+# python / R noise
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+# OS
+.Thumbs.db
+desktop.ini

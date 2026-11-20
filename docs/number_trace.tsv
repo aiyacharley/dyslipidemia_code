@@ -1,0 +1,190 @@
+claim	value	source_file	filter	row_key
+Analytic sample size (complete in all four layers)	122	outputs/00_qc/study_population.json	availability.complete_multiomics	complete_multiomics
+Analytic sample with all QC flags removed	118	outputs/00_qc/study_population.json	availability.complete_and_qc_clean	complete_and_qc_clean
+Median age, years	34.0	outputs/01_phenotype/eda/distributions.tsv	variable==Age	median
+Age interquartile range, years	30.0-38.0	outputs/01_phenotype/eda/distributions.tsv	variable==Age	q1;q3
+Age range, years	24-49	outputs/01_phenotype/eda/distributions.tsv	variable==Age	min;max
+Median BMI, kg/m2	22.5	outputs/01_phenotype/eda/distributions.tsv	variable==BMI	median
+BMI interquartile range, kg/m2	20.825-24.1	outputs/01_phenotype/eda/distributions.tsv	variable==BMI	q1;q3
+BMI range, kg/m2	17.2-33.3	outputs/01_phenotype/eda/distributions.tsv	variable==BMI	min;max
+Proportion younger than 40 years	99/122 = 81.15%	manuscript/methods_derived_checks.tsv	Age < 40	claim;value
+Proportion with BMI >= 24 kg/m2	36/122 = 29.51%	manuscript/methods_derived_checks.tsv	BMI >= 24	claim;value
+Male participants	34/122 = 27.87%	manuscript/methods_derived_checks.tsv	Gender == 1	claim;value
+Dyslipidaemic (DL) participants	44	outputs/00_qc/group_counts.tsv	Group1	DL
+Normolipidaemic (NL) participants	78	outputs/00_qc/group_counts.tsv	Group1	NL
+DL participants meeting 1/2/3/4 lipid criteria	18;21;4;1	outputs/00_qc/study_population.json	criteria_count_dist	criteria_count_dist
+Group1 reconstruction agreement	122/122	outputs/00_qc/study_population.json	criteria_reconstruction	n_agree;n_total
+Group1 reconstruction agreement (case-by-case field)	True	outputs/00_qc/group1_lipid_criteria.tsv	all rows, column agrees	agrees
+TC >= 5.2 mmol/L criterion hits in DL	31	outputs/00_qc/study_population.json	criteria_hits	criteria_hits
+TG >= 1.7 mmol/L criterion hits in DL	10	outputs/00_qc/study_population.json	criteria_hits	criteria_hits
+LDL-C >= 3.4 mmol/L criterion hits in DL	28	outputs/00_qc/study_population.json	criteria_hits	criteria_hits
+HDL-C < 1.0 mmol/L criterion hits in DL	7	outputs/00_qc/study_population.json	criteria_hits	criteria_hits
+TC criterion share of DL	31/44	outputs/00_qc/study_population.json	criteria_hits.TC / n_declared_DL (44) = 70.5% (1 dp, half-up)	criteria_hits;n_declared_DL
+LDL-C criterion share of DL	28/44	outputs/00_qc/study_population.json	criteria_hits.LDLC / n_declared_DL (44) = 63.6% (1 dp, half-up)	criteria_hits;n_declared_DL
+TG criterion share of DL	10/44	outputs/00_qc/study_population.json	criteria_hits.TG / n_declared_DL (44) = 22.7% (1 dp, half-up)	criteria_hits;n_declared_DL
+HDL-C criterion share of DL	7/44	outputs/00_qc/study_population.json	criteria_hits.HDLC / n_declared_DL (44) = 15.9% (1 dp, half-up)	criteria_hits;n_declared_DL
+Dampness-present (DPN) participants	61	outputs/00_qc/group_counts.tsv	Group2	DPN
+Dampness-absent (ND) participants	61	outputs/00_qc/group_counts.tsv	Group2	ND
+Maximum Shi score in the ND band	19	outputs/01_phenotype/eda/shi_distribution.tsv	Shi_score==19	Shi_score
+Minimum Shi score in the DPN band	30	outputs/01_phenotype/eda/shi_distribution.tsv	Shi_score==30	Shi_score
+Participants scoring exactly 30	6	outputs/01_phenotype/eda/shi_bands.tsv	band=='exactly 30'	n
+Participants scoring 20-29 (the empirical gap)	0	outputs/01_phenotype/eda/shi_bands.tsv	band gap	0.0%
+Thresholds that reproduce the identical 122-subject partition	20-30 inclusive (11 values)	outputs/01_phenotype/eda/shi_cutpoint_invariance.tsv		property;value
+Kappa of each threshold 20-30 against threshold 30	1.0	outputs/01_phenotype/eda/shi_cutpoint_sweep.tsv	threshold in 20..30	kappa_vs_30
+Participants reclassified at thresholds 20-30	0	outputs/01_phenotype/eda/shi_cutpoint_sweep.tsv	threshold in 20..30	n_reclassified
+Minimum kappa within the observed 19-30 interval vs threshold 30	0.951	outputs/01_phenotype/eda/shi_cutpoint_invariance.tsv		property;value
+Four-cell counts NLND/NLDPN/DLND/DLDPN	39;39;22;22	outputs/00_qc/group_counts.tsv	Group	NLND;NLDPN;DLND;DLDPN
+Chi-square of Group1 x Group2 independence	0.0	outputs/00_qc/study_population.json	group1_group2	group1_group2_chi2
+P value of Group1 x Group2 independence	1.0	outputs/00_qc/study_population.json	group1_group2	group1_group2_chi2_p
+Cramer's V for Group1 x Group2	0.0	outputs/00_qc/study_population.json	group1_group2	group1_group2_cramers_v
+Smallest expected cell count in the four-cell table	22.0	outputs/00_qc/study_population.json	group1_group2	group1_group2_expected_min
+SMD male sex, DL vs NL	0.878	outputs/02_microbiome/eda/covariate_balance.tsv	Group1	is_male
+Male proportion, DL	0.5227272727272727	outputs/02_microbiome/eda/covariate_balance.tsv	Group1.is_male mean_first (DL); = 52.27% (2 dp)	mean_first
+Male proportion, NL	0.14102564102564102	outputs/02_microbiome/eda/covariate_balance.tsv	Group1.is_male mean_second (NL); = 14.10% (2 dp)	mean_second
+Mean age, DL vs NL, years	35.886;32.962	outputs/02_microbiome/eda/covariate_balance.tsv	Group1	Age.mean_DL;Age.mean_NL
+SMD age, DL vs NL	0.4998	outputs/02_microbiome/eda/covariate_balance.tsv	Group1	Age
+Mean BMI, DL vs NL, kg/m2	23.357;22.401	outputs/02_microbiome/eda/covariate_balance.tsv	Group1	BMI.mean_DL;BMI.mean_NL
+SMD BMI, DL vs NL	0.3258	outputs/02_microbiome/eda/covariate_balance.tsv	Group1	BMI
+SMD male sex, DPN vs ND	0.1454	outputs/02_microbiome/eda/covariate_balance.tsv	Group2	is_male
+Male proportion, DPN vs ND	0.3114754098360656;0.2459016393442623	outputs/02_microbiome/eda/covariate_balance.tsv	Group2.is_male mean_first;mean_second (DPN;ND); = 31.1%; 24.6% (1 dp)	mean_first;mean_second
+SMD age, DPN vs ND	0.0218	outputs/02_microbiome/eda/covariate_balance.tsv	Group2	Age
+Mean age, DPN vs ND, years	34.082;33.951	outputs/02_microbiome/eda/covariate_balance.tsv	Group2	Age.mean_DPN;Age.mean_ND
+SMD BMI, DPN vs ND	0.08706387167044367	outputs/02_microbiome/eda/covariate_balance.tsv	Group2 BMI smd (0.0871 at 4 dp display)	BMI
+Mean BMI, DPN vs ND, kg/m2	22.874;22.618	outputs/02_microbiome/eda/covariate_balance.tsv	Group2	BMI.mean_DPN;BMI.mean_ND
+Number of phenotype variables with missing values	25	outputs/00_qc/study_population.json	missingness	n_vars_with_missing
+Number of distinct missingness patterns	75	outputs/00_qc/study_population.json	missingness	n_patterns
+Share of participants in the largest missingness pattern	9.0%	outputs/00_qc/study_population.json	missingness	largest_pattern_share
+Little's MCAR p, all 25 variables	0.052	outputs/00_qc/missingness_mcar.tsv	block==all_missing_vars	p_value
+Little's MCAR p, blood pressure + WHR block	4.3e-09	outputs/00_qc/missingness_mcar.tsv	block==vitals_sbp_dbp_whr	p_value
+Little's MCAR p, inflammation/immunity block	0.568	outputs/00_qc/missingness_mcar.tsv	block==inflammation_immunity	p_value
+Little's MCAR p, liver/renal function block	4.2743502166682556e-06	outputs/00_qc/missingness_mcar.tsv	block==liver_renal, p_value column (4.3e-06 at 2 sf display)	p_value
+Missing TG values / all in DL / all male	5;5;5	outputs/00_qc/missingness_association.tsv	variable==TG, stratum==Gender	n_missing;odds_ratio;p;q
+Missing ALT values / all in DL	6;6	outputs/00_qc/missingness_association.tsv	variable==ALT, stratum==Group1	n_missing;p=0.0017;q=0.044
+Analysed n in TG models	117	outputs/00_qc/analysis_layer_n.tsv	scenario==Unadjusted analysis of TG	n
+Analysed n in ALT models	116	outputs/00_qc/analysis_layer_n.tsv	scenario==Unadjusted analysis of ALT	n
+Minimum detectable |r| at 80% power, species layer	0.3889171972563934	outputs/04_integration/power/power_curve.tsv	layer==species, analysis_set==all, min_r_power80 (0.389 at 3 dp display)	min_r_power80
+BH threshold P, species layer (m=156)	0.0003205128205128205	outputs/04_integration/power/power_curve.tsv	layer==species, analysis_set==all, bh_threshold_p (3.205e-04 display)	bh_threshold_p
+Minimum detectable |r| at 80% power, pathway layer	0.40781113555922044	outputs/04_integration/power/power_curve.tsv	layer==pathways, analysis_set==all, min_r_power80 (0.408 at 3 dp display)	min_r_power80
+BH threshold P, pathway layer (m=402)	0.00012437810945273634	outputs/04_integration/power/power_curve.tsv	layer==pathways, analysis_set==all, bh_threshold_p (1.2438e-04 display)	bh_threshold_p
+Minimum detectable |r| at 80% power, POS metabolome	0.415	outputs/04_integration/power/power_curve.tsv	layer==metab_POS, analysis_set==all	min_r_power80
+BH threshold P, POS metabolome (m=589)	8.489e-05	outputs/04_integration/power/power_curve.tsv	layer==metab_POS, analysis_set==all	bh_threshold_p
+Minimum detectable |r| at 80% power, NEG metabolome	0.39768445241363526	outputs/04_integration/power/power_curve.tsv	layer==metab_NEG, analysis_set==all, min_r_power80 (0.398 at 3 dp display)	min_r_power80
+BH threshold P, NEG metabolome (m=240)	0.00020833333333333335	outputs/04_integration/power/power_curve.tsv	layer==metab_NEG, analysis_set==all, bh_threshold_p (2.0833e-04 display)	bh_threshold_p
+Power at true |r|=0.25, species/pathways/POS/NEG	0.1888892435703147;0.128914550025474;0.10962217700667712;0.1593191699060344	outputs/04_integration/power/power_curve.tsv	analysis_set==all, power_at_r_025, order species/pathways/POS/NEG (0.19;0.13;0.11;0.16 at 2 dp display)	power_at_r_025
+Power at true |r|=0.30, species/pathways/POS/NEG	0.38584;0.29390;0.26110;0.34219	outputs/04_integration/power/power_curve.tsv	analysis_set==all	power_at_r_030
+Minimum detectable |g| at 80% power, DL vs NL (44 vs 78), species/pathways/POS/NEG	0.8603168681694242;0.9101283943847887;0.9296218122245483;0.8832664521384974	outputs/04_integration/power/power_curve.tsv	analysis_set==group1, min_g_power80, order species/pathways/POS/NEG (0.860;0.910;0.930;0.883 at 3 dp display)	min_g_power80
+Minimum detectable |g| at 80% power, DPN vs ND (61 vs 61)	0.82623;0.87407;0.89279;0.84827	outputs/04_integration/power/power_curve.tsv	analysis_set==group2	min_g_power80
+Minimum detectable |g| at 80% power, smallest four-cell contrast (22 vs 39)	1.25271;1.33076;1.36157;1.28855	outputs/04_integration/power/power_curve.tsv	analysis_set==four_cell_min	min_g_power80
+Minimum detectable |g| at 80% power, male-only stratum (23 vs 11)	1.8114028504125952;1.93854666796519;1.989440582298907;1.8694747168390684	outputs/04_integration/power/power_curve.tsv	analysis_set==male (n1=23, n2=11), min_g_power80, order species/pathways/POS/NEG (1.811;1.939;1.989;1.869 at 3 dp display)	min_g_power80
+Can any layer reach |g|=0.5 at 80% power?	False	outputs/04_integration/power/power_curve.tsv	can_reach_g4_at_80pct == False in all 28 rows	can_reach_g4_at_80pct
+Maximum absolute deviation of Monte-Carlo power validation	0.023	outputs/04_integration/power/power_mc_validation.tsv	r in 0.20/0.30/0.50, 400 reps	abs_diff
+Empirical per-test false-positive rate range	0.04957555178268251-0.05139423076923077	outputs/04_integration/power/power_fpr_check.tsv	per_test_fpr range: min POS, max species (0.0496-0.0514 at 4 dp display)	per_test_fpr
+Empirical family-wise false-positive rate range	0.0525-0.0650	outputs/04_integration/power/power_fpr_check.tsv		family_wise_fpr
+Median per-feature MDE, POS, all 586 features: HDL-C/TG/TC/LDL-C	0.71292;0.34444;0.15800;0.17162	outputs/03_metabolomics/eda/confirm/mde_by_exposure.tsv	layer==metabolome_POS, feature_set==all_features	mde_beta_80 by exposure
+Median per-feature MDE, POS, 39 plasmalogens: HDL-C/TG/TC/LDL-C	0.56310;0.27040;0.12760;0.13984	outputs/03_metabolomics/eda/confirm/mde_by_exposure.tsv	layer==metabolome_POS, feature_set==plasmalogen_subset	mde_beta_80 by exposure
+25th-percentile per-feature MDE, POS, all features: HDL-C/TG/TC/LDL-C	0.52322;0.25178;0.11583;0.12606	outputs/03_metabolomics/eda/confirm/mde_by_exposure.tsv	feature_set==all_features_p25	mde_beta_80 by exposure
+MetaPhlAn 4.0 taxa recovered	803	outputs/00_qc/feature_dimensions.tsv		metaphlan rows
+MetaPhlAn rank counts (kingdom/phylum/class/order/family/genus/species)	1;9;21;33;67;166;506	outputs/00_qc/feature_dimensions.tsv		metaphlan rank counts
+Kingdom-level column sums, percent	98.791-100.000	outputs/00_qc/value_domain_checks.tsv	check startswith metaphlan kingdom	detail
+Species retained after 10% / 20% / 50% prevalence filter	156;113;59	outputs/00_qc/analysis_layer_n.tsv	scenario like species: after%	n_features
+Total species features before filtering	506	outputs/00_qc/analysis_layer_n.tsv	scenario==species: all cohort samples	n_features
+Unstratified pathways total 474; retained 402 / 381 / 325	474;402;381;325	outputs/00_qc/analysis_layer_n.tsv	scenario like pathways_unstratified%	n_features
+Unstratified pathway column sums	0.999999-1.000001	outputs/00_qc/value_domain_checks.tsv	check==unstratified pathway columns sum to 1	detail
+Stratified pathway table rows	18479	data/raw/SOURCE_PROVENANCE.md	pathabundance_relab.tsv	rows
+Genuine stratified features after removing 474 community and 439 '|unclassified' rows	17566	manuscript/methods_derived_checks.tsv	key contains '|' and not endswith '|unclassified'	Stratified pathway table: genuine genus/species-stratified rows
+Per-sample sum of stratified rows	0.285-0.655	outputs/00_qc/value_domain_checks.tsv	check==stratified pathways are NOT renormalised	detail
+Community pathways with no genus/species-stratified row at all	91	manuscript/methods_derived_checks.tsv	community pathway ids minus ids appearing in any stratified row	set difference
+Metabolome features POS / NEG	589;240	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode in POS,NEG	n_features
+Pooled QC injections	35	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode==POS	n_qc_injections
+Sample columns in raw metabolome files (parent cohort)	331;209 parent-only	outputs/00_qc/sample_accounting.tsv	dataset like metabolomics%	sample_axis;n_parent_only
+Cohort samples dropped from raw metabolome	209	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode==POS	n_subjects_dropped_from_raw_file
+Zero rate, POS / NEG	0.00726432686687634;0.009289617486338797	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode POS;NEG, frac_zero_subject (0.726%; 0.929% display)	frac_zero_subject
+Features detected in >=90% of participants, POS / NEG	577;235	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode in POS,NEG	n_features_detected_ge90pct
+Per-sample detected feature range, POS / NEG	574-589;234-240	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode in POS,NEG	n_features_detected_per_sample_min;n_features_detected_per_sample_max
+Median QC CV, POS / NEG	14.048%;7.438%	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode in POS,NEG	qc_cv_pct_median
+Features with |drift rho|>0.4, POS / NEG	54;26	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode in POS,NEG	n_feat_drift_absrho_gt04
+Total-ion CV, POS / NEG	12.369%;14.804%	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode in POS,NEG	tis_cv_pct
+QC-to-sample total-ion ratio, POS / NEG	1.0534;1.0850	outputs/03_metabolomics/eda/qc/qc_summary.tsv	mode in POS,NEG	qc_to_sample_tis_ratio
+Annotation grades POS B(ii)/B(iii)/D	239;347;1	outputs/03_metabolomics/eda/annotation/annotation_level_summary.tsv	mode==POS	level;n_features
+Annotation grades NEG B(ii)/B(iii)/D	154;83;0	outputs/03_metabolomics/eda/annotation/annotation_level_summary.tsv	mode==NEG	level;n_features
+Features with a non-empty MS1 name	0 of 829	outputs/03_metabolomics/eda/annotation/coverage_headline.json		ms1_name_non_empty
+MS1 annotation completeness: MS1.name non-empty and MS1.ppm numeric-parseable, POS / NEG	POS 0 of 589 name, 1 of 589 ppm parseable; NEG 0 of 240 name, 0 of 240 ppm	outputs/03_metabolomics/eda/annotation/annotation_column_completeness.tsv	column in {ms1_name,ms1_ppm}	mode;column;n_rows;n_non_null;n_numeric_parseable
+Biological features / internal standards / unique names	823;6;793	outputs/03_metabolomics/eda/annotation/coverage_headline.json		n_features_biological;n_internal_standards;n_unique_names_biological
+Features assignable to a lipid class	245 of 823 (29.77%)	outputs/03_metabolomics/eda/annotation/coverage_headline.json		n_features_lipid_class;frac_features_lipid_class
+Triacylglycerol / cholesteryl ester / free cholesterol / bile acid counts	1;0;3;7	outputs/03_metabolomics/eda/annotation/coverage_headline.json		n_TG;n_cholesteryl_ester;n_free_cholesterol;n_bile_acid
+POS features and plasmalogens	586 biological (589 total); 39 plasmalogens (6.66%)	outputs/03_metabolomics/eda/confirm/confirm_headline.json	POS	n_features;n_plasmalogen;plasmalogen_pct
+NEG features and plasmalogens	237 biological (240 total); 0 plasmalogens	outputs/03_metabolomics/eda/confirm/confirm_headline.json	NEG	n_features;n_plasmalogen
+Plasmalogen annotation grades B(iii)/B(ii)/D	37;2;0	outputs/03_metabolomics/eda/continuous/plasmalogen_annotation_audit_POS.tsv		level counts
+MS2 score range and median for POS plasmalogens	0.470-0.810; median 0.633	outputs/03_metabolomics/eda/continuous/plasmalogen_annotation_audit_POS.tsv		ms2_score
+Plasmalogens significant on at least one lipid axis and annotation grade	22; all B(iii)	outputs/03_metabolomics/eda/continuous/plasmalogen_annotation_audit_POS.tsv		exposures_sig;level
+MS2 names present in both modes	30	outputs/03_metabolomics/eda/annotation/coverage_headline.json		n_names_in_both_modes
+Cross-mode duplicate names, value_domain_checks row-level assertion口径	33 names appear in both modes -> kept as <name>_POS / <name>_NEG (both retained)	outputs/00_qc/value_domain_checks.tsv	check=='POS/NEG shared metabolite names are suffixed, not merged'	check;detail
+Sample-level QC flags: species / stratified pathways / POS / NEG	0;2;2;0	outputs/00_qc/study_population.json	layer_quality	layer_quality
+Low-sum samples after 10% prevalence filter (<95%)	12 of 122 (9.8%)	outputs/02_microbiome/eda/qc_lowsum_samples.tsv	filtered_sum_percent<95	SampleID;filtered_sum_percent
+Lowest four filtered sums, percent	74.913;75.161;78.673;79.375	outputs/02_microbiome/eda/qc_lowsum_samples.tsv	lowest 4	filtered_sum_percent
+Low-sum vs normal BMI, median kg/m2	20.95 vs 22.60	outputs/02_microbiome/eda/qc_lowsum_sample_associations.tsv	variable==BMI, test==mannwhitneyu_asymptotic, U=415.0, p=0.03551428751093431	detail
+Low-sum vs group/sex association	Group1 Fisher p=0.3477; Group2 p=1.0; Gender p=1.0	outputs/02_microbiome/eda/qc_lowsum_sample_associations.tsv	fisher_exact rows Group1/Group2/Gender_male (0.3476801550782962; 1.0; 1.0)	variable;p_value
+POS log2: features correlated with total ion signal at |rho|>0.3	152 of 586; max |rho|=0.7897	outputs/03_metabolomics/eda/qc/normalisation_comparison.tsv	mode==POS, transform==log2	n_feat_rho_tis_gt_03;max_abs_rho_tis
+POS log2 vs CLR: PC1 variance explained	9.292563900713354 vs 14.698850980735745	outputs/03_metabolomics/eda/qc/normalisation_comparison.tsv	mode==POS, transform log2 vs clr, pc1_var_pct (9.29% vs 14.70% display)	pc1_var_pct
+POS log2 vs CLR: PC1 association with sex	P=0.00773 vs P=0.24061	outputs/03_metabolomics/eda/qc/normalisation_comparison.tsv	mode==POS	pc1_sex_p
+NEG log2: PC1 association with sex / lipid stratum	P=4.85e-11 / P=2.79e-07	outputs/03_metabolomics/eda/qc/normalisation_comparison.tsv	mode==NEG, transform==log2	pc1_sex_p;pc1_group1_p
+NEG CLR: PC1 association with sex / lipid stratum	P=0.49140 / P=0.08456	outputs/03_metabolomics/eda/qc/normalisation_comparison.tsv	mode==NEG, transform==clr	pc1_sex_p;pc1_group1_p
+40-cell grid: HDL-C enriched cells	10 of 10	outputs/99_repro/lead_check/plasmalogen_grid_summary.tsv	lipid==HDLC	cells;enriched_cells
+40-cell grid: HDL-C median Fisher OR	68.25	outputs/99_repro/lead_check/plasmalogen_grid_summary.tsv	lipid==HDLC	median_or
+40-cell grid: HDL-C minimum Fisher p	1.359e-19	outputs/99_repro/lead_check/plasmalogen_grid_summary.tsv	lipid==HDLC	min_fisher_p
+40-cell grid: TG enriched cells	9 of 10	outputs/99_repro/lead_check/plasmalogen_grid_summary.tsv	lipid==TG	enriched_cells
+40-cell grid: TG median Fisher OR	41.868	outputs/99_repro/lead_check/plasmalogen_grid_summary.tsv	lipid==TG	median_or
+40-cell grid: TG minimum Fisher p	7.751e-19	outputs/99_repro/lead_check/plasmalogen_grid_summary.tsv	lipid==TG	min_fisher_p
+40-cell grid: TC enriched cells and median OR	0 of 10; 0.3548	outputs/99_repro/lead_check/plasmalogen_grid_summary.tsv	lipid==TC	enriched_cells;median_or
+40-cell grid: LDL-C enriched cells	0 of 10 (9 of 10 cells contain zero plasmalogens)	outputs/99_repro/lead_check/plasmalogen_grid_summary.tsv	lipid==LDLC	enriched_cells
+HDL-C Fisher OR range across the 10 cells	10.19-105.48	outputs/99_repro/lead_check/plasmalogen_grid_full.tsv	lipid==HDLC	fisher_or
+TG Fisher OR range across the 9 successful cells	11.81-77.71	outputs/99_repro/lead_check/plasmalogen_grid_full.tsv	lipid==TG and enriched==True	fisher_or
+The single failing TG cell	no compositional normalisation x log(TG): 2 significant, 0 plasmalogens, OR 0, p=1.0	outputs/99_repro/lead_check/plasmalogen_grid_full.tsv	pipeline==log_z, lipid==TG, exposure_transform==ln	n_sig;n_sig_plasmalogen;fisher_or;fisher_p
+Same pipeline with linear TG	17 significant, 7 plasmalogens, OR 11.8125, p=3.874e-05	outputs/99_repro/lead_check/plasmalogen_grid_full.tsv	pipeline==log_z, lipid==TG, exposure_transform==linear	n_sig;n_sig_plasmalogen;fisher_or;fisher_p
+Plasmalogen identification regex and yield	"\(P-|/P-|^P- recovers 39 of 589; naive ""P-"" recovers only 26"	outputs/99_repro/lead_check/plasmalogen_grid_full.tsv		n_plasmalogen
+ROC AUC, Python vs R	0.7127777777777777 (identical)	outputs/00_qc/stats_crossvalidation.tsv	check==ROC AUC	python;r;abs_diff
+DeLong P value, Python vs R	0.052117658622723884 (abs diff 1.39e-17)	outputs/00_qc/stats_crossvalidation.tsv	check==DeLong p-value	python;r;abs_diff
+Wilcoxon rank-sum P, Python vs R	5.873579610077164e-05 (abs diff 6.8e-20)	outputs/00_qc/stats_crossvalidation.tsv	check==Wilcoxon rank-sum p	python;r;abs_diff
+Hodges-Lehmann shift, Python vs R	0.8418484236296075 vs 0.8417212395257773 (diff 1.27e-04)	outputs/00_qc/stats_crossvalidation.tsv	check==Hodges-Lehmann shift	python;r;abs_diff
+Standardised mean difference, Python vs R	0.8356037087430381 (abs diff 3.3e-16)	outputs/00_qc/stats_crossvalidation.tsv	check==Standardised mean difference	python;r
+E-value for RR=2	3.414213562373095	outputs/00_qc/stats_crossvalidation.tsv	check==E-value (RR=2)	python;r
+E-value for the confidence limit nearest the null	2.148331477354788	outputs/00_qc/stats_crossvalidation.tsv	check==E-value (CI limit nearest null)	python;r
+Mean Aitchison distance, Python vs R	4.718714080882472 (abs diff 8.9e-16)	outputs/00_qc/stats_crossvalidation.tsv	check==Mean Aitchison distance	python;r
+BH FDR maximum absolute deviation vs R	5.48172618408671e-16	outputs/00_qc/stats_crossvalidation.tsv	check startswith BH FDR	abs_diff
+PERMANOVA R2 and pseudo-F, Python vs R	0.011259601374496367; 1.3437632001661601	outputs/00_qc/stats_crossvalidation.tsv	check in PERMANOVA rows	python;r
+Number of Python-vs-R validation checks and failures	13; 0	outputs/00_qc/stats_crossvalidation.tsv		check;pass
+Multiplicity family sizes (species/pathways/POS/NEG)	156;402;589;240	outputs/04_integration/power/power_inputs_features.tsv		m_features
+FDR families declared before analysis (outcome x layer primary + coarser domain-level sensitivity)	216 primary + 40 sensitivity = 256	outputs/04_integration/scan/fdr_families.tsv	fdr_scheme in {outcome_x_layer:216, domain_x_layer:40}	fdr_scheme
+Pooled metabolome family size (four lipid exposures)	2344	outputs/03_metabolomics/eda/confirm/confirm_headline.json	POS	n_interaction_tests
+Permutation resolution rule	n_perm >= m/alpha	outputs/04_integration/audit/permutation_resolution_summary.tsv		rule
+Required permutations at alpha=0.05: species/pathways/POS/NEG	3120;8040;11780;4800	outputs/04_integration/audit/permutation_resolution_audit.tsv	representative rows	n_perm_required
+Achievable q floor at 1000 permutations: species/pathways/POS/NEG	n_perm_required x alpha / 1000 (from 3120; 8040; 11780; 4800)	outputs/04_integration/audit/permutation_resolution_audit.tsv	representative rows: n_perm_required x 0.05 / 1000; floors 0.156;0.402;0.588;0.240 are derived, not stored	permutation_floor_p
+Permutations used in the final analysis	20000	outputs/04_integration/audit/permutation_resolution_audit.tsv	representative rows	n_perm_used
+Resolution audit: files scanned / families audited / ok / violations / floor-tie discoveries	252;258;258;0;0	outputs/04_integration/audit/permutation_resolution_summary.tsv		n_files_scanned;n_families_audited;n_ok;n_violations;n_floor_tie_discoveries
+PERMANOVA permutations	9999	outputs/02_microbiome/eda/beta_permanova_unadjusted.tsv		n_perm
+Alpha-diversity family size	6 indices x 2 contrasts	outputs/02_microbiome/eda/alpha_diversity_tests.tsv	observed_richness/chao1/shannon/simpson/inv_simpson/pielou x DL_vs_NL/DPN_vs_ND = 12 tests	contrast;index
+PLS-DA permutations	999	outputs/03_metabolomics/eda/plsda/plsda_summary.tsv		n_perm
+PLS-DA POS: sex / lipid / dampness / random Q2	0.367;0.0631;-0.233;-0.191	outputs/03_metabolomics/eda/plsda/sex_control_summary.tsv	mode==POS	Q2
+PLS-DA POS: sex / lipid / dampness / random pQ2	0.001;0.001;0.7037;0.5556	outputs/03_metabolomics/eda/plsda/sex_control_summary.tsv	mode==POS	pQ2
+PLS-DA POS: sex / lipid / dampness / random R2Y	0.551;0.435;0.400;0.275	outputs/03_metabolomics/eda/plsda/sex_control_summary.tsv	mode==POS	R2Y
+PLS-DA NEG: sex / lipid / dampness / random Q2	0.488;0.181;-0.108;-0.216	outputs/03_metabolomics/eda/plsda/sex_control_summary.tsv	mode==NEG	Q2
+PLS-DA NEG: sex / lipid / dampness / random pQ2	0.001;0.001;0.3063;0.6436	outputs/03_metabolomics/eda/plsda/sex_control_summary.tsv	mode==NEG	pQ2
+PLS-DA NEG: sex / lipid / dampness / random R2Y	0.626;0.340;0.157;0.266	outputs/03_metabolomics/eda/plsda/sex_control_summary.tsv	mode==NEG	R2Y
+Covariate-adjusted PLS-DA: POS lipid Q2	-0.136	outputs/03_metabolomics/eda/plsda/plsda_summary.tsv	mode==POS, contrast==DL_vs_NL, adjusted==TRUE	Q2
+Covariate-adjusted PLS-DA: NEG lipid Q2	-0.0424	outputs/03_metabolomics/eda/plsda/plsda_summary.tsv	mode==NEG, contrast==DL_vs_NL, adjusted==TRUE	Q2
+Reproducibility: BASE_SEED / N_SPLITS / SEED_STRIDE	20261111;10;100	src/utils/repro.py	module constants	BASE_SEED;N_SPLITS;SEED_STRIDE
+Reproducibility: seed derivation	derive_seed: sha256(key).digest()[:4] mod (2 ** 31 - 1)	src/utils/repro.py	"repro.py lines 61-63: key = f""{BASE_SEED}:{label}:{replicate}"".encode(); digest = sha256(key).digest(); int.from_bytes(digest[:4], ""big"") % (2 ** 31 - 1); BASE_SEED=20261111 (line 48)"	-
+Python version and key packages	numpy | 1.24.4	docs/00_repro_protocol.md	version table line 23 (also pandas 1.5.3, scipy 1.10.1, scikit-learn 1.3.0, statsmodels 0.14.0, matplotlib 3.7.2); interpreter CPython 3.11.5 at line 16	版本表
+R version and key packages	ropls | 1.42.0	docs/00_repro_protocol.md	version table line 56 (also lme4 1.1.38, mediation 4.5.1, Maaslin2 1.15.1, vegan 2.7.2, pROC 1.19.0.1, ANCOMBC 2.12.0, mice 3.19.0, EValue 4.1.4); R 4.5.2 at line 46, 771 packages at line 47	版本表
+Version control status	git.versioned = false	docs/00_repro_protocol.md	section 7 line 283: repro.git_state() records version-control status; git init recommended as non-blocking follow-up (line 290)	无版本控制
+Input integrity: files verified / mismatches	6; 0	outputs/00_qc/input_integrity.tsv		file;status
+G4 effect size AST (ln scale; raw-scale counterpart in Table S2 blom_hedges_g_frozen = 0.894)	0.927246	outputs/01_phenotype/confirmed/hepatic_axis_confirmed.tsv	column hedges_g_ln	P01
+G4 effect size ALT (ln scale; raw-scale counterpart 0.858)	0.967728	outputs/01_phenotype/confirmed/hepatic_axis_confirmed.tsv	column hedges_g_ln	P02
+G4 effect size AST/ALT ratio (ln scale; raw-scale counterpart -0.887)	-0.928986	outputs/01_phenotype/confirmed/hepatic_axis_confirmed.tsv	column hedges_g_ln	P03
+Cliff's delta AST / ALT / ratio (the fourth G4 currency the gate accepts at execution, floor 0.33; the rubric text names only g / r / OR)	0.492133; 0.520918; -0.480651	outputs/01_phenotype/confirmed/hepatic_axis_confirmed.tsv	column blom_cliffs_delta_frozen	P01;P02;P03
+Composite-axis maximum |r| (ln(TG/HDL-C), censored at the 1/20,001 floor)	0.491586	outputs/04_integration/composite/composite_axis_scan.tsv	exposure=ln(TG/HDL-C); feature=1-O-Hexadecyl-2-O-dihomogammalinolenoylglycero-3-phosphocholine_POS (8 floor-tied rows incl. this one; nsmallest by p_perm is unstable under ties)	r
+Strongest floor-free composite association (same family)	0.418725	outputs/04_integration/composite/composite_axis_scan.tsv	exposure=ln(TG/HDL-C); p_perm>1/20001; max|r|	r
+Composite-axis MDE at 80% power	0.423	outputs/04_integration/candidates/t19_candidates_integration.tsv	row 0 (composite axis)	mde_power80
+Component-level HDL-C association (not the composite statistic)	0.517308	outputs/04_integration/scan/xlayer_pairs.tsv	layer=metab_POS; clinical=HDLC; q_perm<0.05; max|r|	r
+Deduplicated audit: family entries / distinct families / all resolvable	268 / 266	outputs/04_integration/audit/permutation_resolution_summary.tsv		n_families_audited
+Floor ties across deduplicated audit	84 of 357 discoveries (23.5%); 26 families; 10 all-tied	outputs/04_integration/audit/permutation_resolution_summary.tsv		n_floor_tied_tests;n_discoveries_floor_tied;n_discoveries_total;n_families_with_floor_ties;n_families_all_discoveries_floor_tied
