@@ -59,11 +59,19 @@ convention is centralised in `src/utils/paths.py` (override the repository root 
 
 ## Data and code availability
 
-- Metagenomic profiles of the parent cohort: China National GeneBank Sequence Archive,
-  accession **CNP0009610** (deposited by a companion study of the same cohort).
-- Plasma metabolomics tables and the archived analysis bundle: see the Data availability
-  statement of the manuscript.
-- This repository is the code half of that statement.
+- **Code (this repository):** the analysis pipeline, the pre-specified protocol, its
+  amendment log, the run ledgers and the claim-to-source map, under the MIT licence.
+- **Data:** participant-level clinical records and the raw shotgun-metagenomic and
+  plasma LC-MS datasets are **not publicly deposited**. They carry confidential
+  participant information and human-derived sequence data, and any provision of the
+  latter to a third party is governed by the Regulations of the People's Republic of
+  China on the Administration of Human Genetic Resources. They are available from the
+  corresponding author on reasonable request for research collaboration, subject to
+  approval by the Human Research Ethics Committee of Guangdong Provincial Hospital of
+  Chinese Medicine and a written data-use agreement; see the Data Availability Statement
+  of the manuscript.
+- The processed species, pathway and metabolomics tables that underpin every reported
+  value accompany the paper as its Supplementary Materials.
 
 ## Repository layout
 
