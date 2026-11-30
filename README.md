@@ -62,7 +62,7 @@ convention is centralised in `src/utils/paths.py` (override the repository root 
 - **Code (this repository):** the analysis pipeline, the pre-specified protocol, its
   amendment log, the run ledgers and the claim-to-source map, under the MIT licence.
 - **Data:** participant-level clinical records and the raw shotgun-metagenomic and
-  plasma LC-MS datasets are **not publicly deposited**. They carry confidential
+  plasma LC-MS datasets are **not publicly available in an open repository**. They carry confidential
   participant information and human-derived sequence data, and any provision of the
   latter to a third party is governed by the Regulations of the People's Republic of
   China on the Administration of Human Genetic Resources. They are available from the
