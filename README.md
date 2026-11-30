@@ -1,12 +1,12 @@
-# Code for: plasma ether-lipid composition tracks the TG/HDL-C ratio in young, non-obese adults
+# Code for: plasma ether-lipid composition and the TG/HDL-C axis in dyslipidaemia
 
 Analysis code for the manuscript
 
-> *Plasma ether-lipid composition tracks the TG/HDL-C ratio across its normal range in young,
-> non-obese adults: a protocol-locked multi-omics analysis*
+> *Plasma ether-lipid composition is specifically associated with the TG/HDL-C axis in
+> dyslipidaemia: a multi-omics analysis with built-in analytical validation*
 
 The repository contains the analysis pipeline behind every number, table and figure: raw-file
-ingestion, the protocol-locked gate system, the multi-omics layers, the power / minimum
+ingestion, the pre-specified decision-gate system, the multi-omics layers, the power / minimum
 detectable effect (MDE) machinery, the permutation-resolution audit, the recomputations
 performed in response to peer review, and the figure and supplementary-table builders.
 
